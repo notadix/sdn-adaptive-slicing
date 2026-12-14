@@ -1,0 +1,10 @@
+{
+  "hosts": [
+    {"name": "h1", "side": "left", "slice": "realtime"},
+    {"name": "h3", "side": "left", "slice": "besteffort"},
+    {"name": "h5", "side": "left", "slice": "bulk"},
+    {"name": "h2", "side": "right", "slice": "realtime"},
+    {"name": "h4", "side": "right", "slice": "besteffort"},
+    {"name": "h6", "side": "right", "slice": "bulk"}
+  ]
+}

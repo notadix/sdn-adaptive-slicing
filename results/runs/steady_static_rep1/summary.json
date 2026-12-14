@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "scenario": "steady",
+    "title": "Steady load",
+    "mode": "static",
+    "repetition": 1,
+    "seed": 20241013,
+    "duration_s": 40.0,
+    "started_at": 1792321116.0877237,
+    "probe": [
+      "h1",
+      "h2"
+    ]
+  },
+  "summary": {
+    "rtt_mean_ms": 0.030039215686274483,
+    "rtt_p95_ms": 0.049,
+    "rtt_max_ms": 0.079,
+    "ping_sent": 204,
+    "ping_received": 204,
+    "ping_loss_pct": 0.0,
+    "jitter_ms": 0.017586969095368915,
+    "udp_packets": 8334,
+    "udp_lost": 0,
+    "udp_loss_pct": 0.0,
+    "reallocations": 0,
+    "throughput_mbps_realtime": 2.0159672156291792,
+    "throughput_mbps_besteffort": 2.0490236370819432,
+    "throughput_mbps_bulk": 3.0604783785246883,
+    "link_utilization_pct": 71.25469231235812,
+    "min_priority_alloc_kbps": 3000
+  },
+  "flows": [
+    {
+      "id": "be_base",
+      "src": "h3",
+      "dst": "h4",
+      "slice": "besteffort",
+      "protocol": "tcp",
+      "rate_mbps": 2.0,
+      "start": 0,
+      "duration": 40,
+      "port": 10432,
+      "sender": "h3",
+      "receiver": "h4"
+    },
+    {
+      "id": "bulk_base",
+      "src": "h5",
+      "dst": "h6",
+      "slice": "bulk",
+      "protocol": "tcp",
+      "rate_mbps": 3.0,
+      "start": 0,
+      "duration": 40,
+      "port": 10560,
+      "sender": "h5",
+      "receiver": "h6"
+    },
+    {
+      "id": "rt_base",
+      "src": "h1",
+      "dst": "h2",
+      "slice": "realtime",
+      "protocol": "udp",
+      "rate_mbps": 2.0,
+      "start": 0,
+      "duration": 40,
+      "port": 10240,
+      "sender": "h1",
+      "receiver": "h2"
+    }
+  ],
+  "parameters": {
+    "capacity_kbps": 10000,
+    "base_kbps": {
+      "realtime": 3000,
+      "besteffort": 3000,
+      "bulk": 4000
+    },
+    "floor_kbps": {
+      "realtime": 2000,
+      "besteffort": 500,
+      "bulk": 500
+    },
+    "high_threshold": 0.85,
+    "low_threshold": 0.4,
+    "step_kbps": 2000,
+    "cooldown_s": 2.0,
+    "poll_interval_s": 1.0,
+    "smoothing_window": 2,
+    "slices": [
+      "realtime",
+      "besteffort",
+      "bulk"
+    ]
+  }
+}

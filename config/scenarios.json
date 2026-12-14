@@ -1,0 +1,52 @@
+{
+  "seed": 20241013,
+  "warmup_s": 2.0,
+  "udp_payload_bytes": 1200,
+  "scenarios": {
+    "steady": {
+      "title": "Steady load",
+      "description": "Every slice stays inside its own share. Sanity check: nothing should be reallocated.",
+      "duration_s": 40,
+      "flows": [
+        {"id": "rt_base", "src": "h1", "dst": "h2", "slice": "realtime", "protocol": "udp", "rate_mbps": 2.0, "start": 0, "duration": 40},
+        {"id": "be_base", "src": "h3", "dst": "h4", "slice": "besteffort", "protocol": "tcp", "rate_mbps": 2.0, "start": 0, "duration": 40},
+        {"id": "bulk_base", "src": "h5", "dst": "h6", "slice": "bulk", "protocol": "tcp", "rate_mbps": 3.0, "start": 0, "duration": 40}
+      ]
+    },
+    "realtime_burst": {
+      "title": "Real-time burst, bulk idle",
+      "description": "Real-time traffic bursts above its share while bulk is idle and best-effort is light.",
+      "duration_s": 45,
+      "flows": [
+        {"id": "rt_base", "src": "h1", "dst": "h2", "slice": "realtime", "protocol": "udp", "rate_mbps": 2.0, "start": 0, "duration": 45},
+        {"id": "rt_burst_1", "src": "h1", "dst": "h2", "slice": "realtime", "protocol": "udp", "rate_mbps": 3.0, "start": 8, "duration": 12},
+        {"id": "rt_burst_2", "src": "h1", "dst": "h2", "slice": "realtime", "protocol": "udp", "rate_mbps": 3.0, "start": 28, "duration": 12},
+        {"id": "be_light", "src": "h3", "dst": "h4", "slice": "besteffort", "protocol": "tcp", "rate_mbps": 1.0, "start": 0, "duration": 45,
+         "on_off": {"on_min": 3, "on_max": 6, "off_min": 2, "off_max": 4}}
+      ]
+    },
+    "all_busy": {
+      "title": "All slices busy",
+      "description": "Real-time bursts while best-effort and bulk both try to use everything. No slice is idle, so the real-time floor must hold and nobody starves.",
+      "duration_s": 45,
+      "flows": [
+        {"id": "rt_base", "src": "h1", "dst": "h2", "slice": "realtime", "protocol": "udp", "rate_mbps": 2.5, "start": 0, "duration": 45},
+        {"id": "rt_burst", "src": "h1", "dst": "h2", "slice": "realtime", "protocol": "udp", "rate_mbps": 1.5, "start": 10, "duration": 25},
+        {"id": "be_heavy", "src": "h3", "dst": "h4", "slice": "besteffort", "protocol": "tcp", "rate_mbps": null, "start": 0, "duration": 45},
+        {"id": "bulk_heavy", "src": "h5", "dst": "h6", "slice": "bulk", "protocol": "tcp", "rate_mbps": null, "start": 0, "duration": 45}
+      ]
+    },
+    "alternating": {
+      "title": "Alternating bursts",
+      "description": "Real-time, best-effort and bulk take turns bursting. Used to look for oscillation.",
+      "duration_s": 50,
+      "flows": [
+        {"id": "rt_base", "src": "h1", "dst": "h2", "slice": "realtime", "protocol": "udp", "rate_mbps": 2.0, "start": 0, "duration": 50},
+        {"id": "rt_burst_1", "src": "h1", "dst": "h2", "slice": "realtime", "protocol": "udp", "rate_mbps": 3.0, "start": 5, "duration": 10},
+        {"id": "be_burst", "src": "h3", "dst": "h4", "slice": "besteffort", "protocol": "tcp", "rate_mbps": null, "start": 15, "duration": 10},
+        {"id": "bulk_burst", "src": "h5", "dst": "h6", "slice": "bulk", "protocol": "tcp", "rate_mbps": null, "start": 25, "duration": 10},
+        {"id": "rt_burst_2", "src": "h1", "dst": "h2", "slice": "realtime", "protocol": "udp", "rate_mbps": 3.0, "start": 35, "duration": 10}
+      ]
+    }
+  }
+}

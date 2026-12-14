@@ -1,0 +1,12 @@
+t_s,from_slice,to_slice,moved_kbps,reason,alloc_realtime_kbps,alloc_besteffort_kbps,alloc_bulk_kbps
+9.197,bulk,realtime,2000,realtime is congested while bulk is underused,5000,3000,2000
+11.199,besteffort,realtime,2000,realtime is congested while besteffort is underused,7000,1000,2000
+13.2,realtime,besteffort,2000,besteffort takes back its own bandwidth that realtime was borrowing,5000,3000,2000
+15.202,besteffort,realtime,2000,realtime is congested while besteffort is underused,7000,1000,2000
+18.205,realtime,besteffort,2000,besteffort takes back its own bandwidth that realtime was borrowing,5000,3000,2000
+20.206,besteffort,realtime,2000,realtime is congested while besteffort is underused,7000,1000,2000
+26.21,realtime,besteffort,2000,besteffort takes back its own bandwidth that realtime was borrowing,5000,3000,2000
+30.214,besteffort,realtime,2000,realtime is congested while besteffort is underused,7000,1000,2000
+34.217,realtime,besteffort,2000,besteffort takes back its own bandwidth that realtime was borrowing,5000,3000,2000
+36.219,besteffort,realtime,2000,realtime is congested while besteffort is underused,7000,1000,2000
+42.223,realtime,besteffort,2000,besteffort takes back its own bandwidth that realtime was borrowing,5000,3000,2000

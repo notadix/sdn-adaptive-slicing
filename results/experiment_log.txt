@@ -1,0 +1,164 @@
+18:51:24  START steady static rep1
+18:52:14  DONE  steady static rep1 rtt_mean=0.0ms p95=0.1ms jitter=0.02ms loss=0.0% realloc=0
+18:52:14  START steady adaptive rep1
+18:53:05  DONE  steady adaptive rep1 rtt_mean=0.0ms p95=0.1ms jitter=0.02ms loss=0.0% realloc=0
+18:53:05  START realtime_burst static rep1
+18:54:00  DONE  realtime_burst static rep1 rtt_mean=102.6ms p95=331.0ms jitter=0.55ms loss=30.0% realloc=0
+18:54:00  START realtime_burst adaptive rep1
+18:54:55  DONE  realtime_burst adaptive rep1 rtt_mean=27.0ms p95=197.1ms jitter=0.26ms loss=3.4% realloc=9
+18:54:55  START all_busy static rep1
+18:55:50  DONE  all_busy static rep1 rtt_mean=124.7ms p95=331.0ms jitter=0.71ms loss=17.8% realloc=0
+18:55:50  START all_busy adaptive rep1
+18:56:45  DONE  all_busy adaptive rep1 rtt_mean=131.1ms p95=331.0ms jitter=0.71ms loss=17.8% realloc=0
+18:56:45  START alternating static rep1
+18:57:46  DONE  alternating static rep1 rtt_mean=75.2ms p95=331.0ms jitter=0.43ms loss=25.1% realloc=0
+18:57:46  START alternating adaptive rep1
+18:58:47  DONE  alternating adaptive rep1 rtt_mean=55.1ms p95=246.0ms jitter=0.55ms loss=7.7% realloc=13
+18:58:48  finished in 444 s, failures=0, leftovers={}
+19:13:08  START steady static rep1
+19:13:59  DONE  steady static rep1 rtt_mean=0.1ms p95=0.1ms jitter=0.04ms loss=0.0% realloc=0
+19:13:59  START steady adaptive rep1
+19:14:50  DONE  steady adaptive rep1 rtt_mean=0.1ms p95=0.1ms jitter=0.04ms loss=0.0% realloc=0
+19:14:50  START realtime_burst static rep1
+19:15:47  DONE  realtime_burst static rep1 rtt_mean=105.0ms p95=331.0ms jitter=0.49ms loss=30.0% realloc=0
+19:15:47  START realtime_burst adaptive rep1
+19:16:43  DONE  realtime_burst adaptive rep1 rtt_mean=15.9ms p95=110.6ms jitter=0.41ms loss=0.7% realloc=9
+19:16:43  START all_busy static rep1
+19:17:41  DONE  all_busy static rep1 rtt_mean=124.6ms p95=331.0ms jitter=0.72ms loss=17.8% realloc=0
+19:17:41  START all_busy adaptive rep1
+19:18:38  DONE  all_busy adaptive rep1 rtt_mean=129.6ms p95=331.0ms jitter=0.73ms loss=17.8% realloc=0
+19:18:38  START alternating static rep1
+19:19:39  DONE  alternating static rep1 rtt_mean=78.8ms p95=331.0ms jitter=0.42ms loss=25.1% realloc=0
+19:19:39  START alternating adaptive rep1
+19:20:39  DONE  alternating adaptive rep1 rtt_mean=24.2ms p95=197.0ms jitter=0.21ms loss=3.6% realloc=10
+19:20:39  START steady static rep2
+19:21:30  DONE  steady static rep2 rtt_mean=0.0ms p95=0.0ms jitter=0.02ms loss=0.0% realloc=0
+19:21:30  START steady adaptive rep2
+19:22:20  DONE  steady adaptive rep2 rtt_mean=0.0ms p95=0.0ms jitter=0.02ms loss=0.0% realloc=0
+19:22:20  START realtime_burst static rep2
+19:23:15  DONE  realtime_burst static rep2 rtt_mean=96.6ms p95=331.0ms jitter=0.47ms loss=30.0% realloc=0
+19:23:15  START realtime_burst adaptive rep2
+19:24:10  DONE  realtime_burst adaptive rep2 rtt_mean=18.6ms p95=130.0ms jitter=0.33ms loss=1.1% realloc=11
+19:24:10  START all_busy static rep2
+19:25:05  DONE  all_busy static rep2 rtt_mean=133.6ms p95=331.0ms jitter=0.69ms loss=17.8% realloc=0
+19:25:05  START all_busy adaptive rep2
+19:26:01  DONE  all_busy adaptive rep2 rtt_mean=119.0ms p95=331.0ms jitter=0.70ms loss=17.8% realloc=1
+19:26:01  START alternating static rep2
+19:27:01  DONE  alternating static rep2 rtt_mean=81.6ms p95=331.0ms jitter=0.39ms loss=25.1% realloc=0
+19:27:01  START alternating adaptive rep2
+19:28:01  DONE  alternating adaptive rep2 rtt_mean=25.8ms p95=195.8ms jitter=0.22ms loss=3.6% realloc=10
+19:28:01  START steady static rep3
+19:28:51  DONE  steady static rep3 rtt_mean=0.0ms p95=0.0ms jitter=0.02ms loss=0.0% realloc=0
+19:28:51  START steady adaptive rep3
+19:29:42  DONE  steady adaptive rep3 rtt_mean=0.0ms p95=0.1ms jitter=0.02ms loss=0.0% realloc=0
+19:29:42  START realtime_burst static rep3
+19:30:38  DONE  realtime_burst static rep3 rtt_mean=121.9ms p95=331.0ms jitter=0.42ms loss=30.0% realloc=0
+19:30:38  START realtime_burst adaptive rep3
+19:31:33  DONE  realtime_burst adaptive rep3 rtt_mean=17.0ms p95=120.0ms jitter=0.27ms loss=1.0% realloc=9
+19:31:33  START all_busy static rep3
+19:32:28  DONE  all_busy static rep3 rtt_mean=131.0ms p95=331.0ms jitter=0.73ms loss=17.8% realloc=0
+19:32:28  START all_busy adaptive rep3
+19:33:23  DONE  all_busy adaptive rep3 rtt_mean=134.4ms p95=331.0ms jitter=0.72ms loss=17.8% realloc=1
+19:33:23  START alternating static rep3
+19:34:24  DONE  alternating static rep3 rtt_mean=69.8ms p95=331.0ms jitter=0.46ms loss=25.1% realloc=0
+19:34:24  START alternating adaptive rep3
+19:35:24  DONE  alternating adaptive rep3 rtt_mean=20.4ms p95=195.9ms jitter=0.21ms loss=3.5% realloc=10
+19:35:25  finished in 1337 s, failures=0, leftovers={}
+08:50:51  START steady static rep1
+08:51:42  DONE  steady static rep1 rtt_mean=0.0ms p95=0.1ms jitter=0.02ms loss=0.0% realloc=0
+08:51:42  START steady adaptive rep1
+08:52:32  DONE  steady adaptive rep1 rtt_mean=0.0ms p95=0.1ms jitter=0.02ms loss=0.0% realloc=0
+08:52:32  START realtime_burst static rep1
+08:53:27  DONE  realtime_burst static rep1 rtt_mean=107.9ms p95=331.0ms jitter=0.53ms loss=30.0% realloc=0
+08:53:27  START realtime_burst adaptive rep1
+08:54:21  DONE  realtime_burst adaptive rep1 rtt_mean=17.4ms p95=157.9ms jitter=0.28ms loss=1.0% realloc=9
+08:54:21  START all_busy static rep1
+08:55:17  DONE  all_busy static rep1 rtt_mean=130.5ms p95=331.0ms jitter=0.74ms loss=17.8% realloc=0
+08:55:17  START all_busy adaptive rep1
+08:56:12  DONE  all_busy adaptive rep1 rtt_mean=129.8ms p95=331.0ms jitter=0.70ms loss=17.8% realloc=0
+08:56:12  START alternating static rep1
+08:57:13  DONE  alternating static rep1 rtt_mean=76.4ms p95=330.1ms jitter=0.45ms loss=25.1% realloc=0
+08:57:13  START alternating adaptive rep1
+08:58:15  DONE  alternating adaptive rep1 rtt_mean=24.2ms p95=196.8ms jitter=0.49ms loss=2.7% realloc=10
+08:58:15  START steady static rep2
+08:59:10  DONE  steady static rep2 rtt_mean=0.2ms p95=0.2ms jitter=0.30ms loss=0.0% realloc=0
+08:59:10  START steady adaptive rep2
+09:00:04  DONE  steady adaptive rep2 rtt_mean=0.2ms p95=0.2ms jitter=0.22ms loss=0.0% realloc=0
+09:00:04  START realtime_burst static rep2
+09:01:03  DONE  realtime_burst static rep2 rtt_mean=95.9ms p95=332.0ms jitter=0.91ms loss=30.1% realloc=0
+09:01:03  START realtime_burst adaptive rep2
+09:02:01  DONE  realtime_burst adaptive rep2 rtt_mean=15.8ms p95=99.4ms jitter=0.48ms loss=0.9% realloc=7
+09:02:01  START all_busy static rep2
+09:03:01  DONE  all_busy static rep2 rtt_mean=131.6ms p95=331.0ms jitter=1.00ms loss=17.8% realloc=0
+09:03:01  START all_busy adaptive rep2
+09:04:01  DONE  all_busy adaptive rep2 rtt_mean=131.7ms p95=331.0ms jitter=1.01ms loss=17.8% realloc=0
+09:04:01  START alternating static rep2
+09:05:05  DONE  alternating static rep2 rtt_mean=72.1ms p95=331.0ms jitter=0.77ms loss=25.2% realloc=0
+09:05:05  START alternating adaptive rep2
+09:06:09  DONE  alternating adaptive rep2 rtt_mean=23.0ms p95=197.0ms jitter=0.45ms loss=3.5% realloc=10
+09:06:09  START steady static rep3
+09:07:05  DONE  steady static rep3 rtt_mean=0.1ms p95=0.1ms jitter=0.12ms loss=0.0% realloc=0
+09:07:05  START steady adaptive rep3
+09:07:59  DONE  steady adaptive rep3 rtt_mean=0.1ms p95=0.2ms jitter=0.26ms loss=0.0% realloc=0
+09:07:59  START realtime_burst static rep3
+09:08:56  DONE  realtime_burst static rep3 rtt_mean=117.9ms p95=331.0ms jitter=0.65ms loss=30.0% realloc=0
+09:08:56  START realtime_burst adaptive rep3
+09:09:51  DONE  realtime_burst adaptive rep3 rtt_mean=22.6ms p95=196.0ms jitter=0.48ms loss=1.1% realloc=11
+09:09:51  START all_busy static rep3
+09:10:49  DONE  all_busy static rep3 rtt_mean=133.1ms p95=331.0ms jitter=0.72ms loss=17.8% realloc=0
+09:10:49  START all_busy adaptive rep3
+09:11:44  DONE  all_busy adaptive rep3 rtt_mean=132.3ms p95=331.0ms jitter=0.69ms loss=17.8% realloc=1
+09:11:44  START alternating static rep3
+09:12:45  DONE  alternating static rep3 rtt_mean=77.9ms p95=331.0ms jitter=0.86ms loss=25.1% realloc=0
+09:12:45  START alternating adaptive rep3
+09:13:49  DONE  alternating adaptive rep3 rtt_mean=20.5ms p95=197.0ms jitter=0.45ms loss=3.3% realloc=10
+09:13:51  finished in 1380 s, failures=0, leftovers={}
+10:58:29  START steady static rep1
+10:59:19  DONE  steady static rep1 rtt_mean=0.0ms p95=0.0ms jitter=0.02ms loss=0.0% realloc=0
+10:59:19  START steady adaptive rep1
+11:00:10  DONE  steady adaptive rep1 rtt_mean=0.0ms p95=0.1ms jitter=0.01ms loss=0.0% realloc=0
+11:00:10  START realtime_burst static rep1
+11:01:04  DONE  realtime_burst static rep1 rtt_mean=107.7ms p95=331.0ms jitter=0.53ms loss=30.0% realloc=0
+11:01:04  START realtime_burst adaptive rep1
+11:01:58  DONE  realtime_burst adaptive rep1 rtt_mean=20.0ms p95=177.6ms jitter=0.34ms loss=1.2% realloc=11
+11:01:58  START all_busy static rep1
+11:02:53  DONE  all_busy static rep1 rtt_mean=143.3ms p95=331.0ms jitter=0.74ms loss=17.8% realloc=0
+11:02:53  START all_busy adaptive rep1
+11:03:48  DONE  all_busy adaptive rep1 rtt_mean=141.4ms p95=331.0ms jitter=0.76ms loss=17.8% realloc=1
+11:03:48  START alternating static rep1
+11:04:48  DONE  alternating static rep1 rtt_mean=79.0ms p95=331.0ms jitter=0.51ms loss=25.1% realloc=0
+11:04:48  START alternating adaptive rep1
+11:05:48  DONE  alternating adaptive rep1 rtt_mean=20.5ms p95=195.3ms jitter=0.19ms loss=2.2% realloc=10
+11:05:48  START steady static rep2
+11:06:38  DONE  steady static rep2 rtt_mean=0.0ms p95=0.0ms jitter=0.02ms loss=0.0% realloc=0
+11:06:38  START steady adaptive rep2
+11:07:29  DONE  steady adaptive rep2 rtt_mean=0.0ms p95=0.0ms jitter=0.02ms loss=0.0% realloc=0
+11:07:29  START realtime_burst static rep2
+11:08:23  DONE  realtime_burst static rep2 rtt_mean=97.9ms p95=331.0ms jitter=0.53ms loss=30.0% realloc=0
+11:08:23  START realtime_burst adaptive rep2
+11:09:17  DONE  realtime_burst adaptive rep2 rtt_mean=19.7ms p95=178.0ms jitter=0.33ms loss=1.2% realloc=11
+11:09:17  START all_busy static rep2
+11:10:12  DONE  all_busy static rep2 rtt_mean=129.8ms p95=331.0ms jitter=0.69ms loss=17.8% realloc=0
+11:10:12  START all_busy adaptive rep2
+11:11:07  DONE  all_busy adaptive rep2 rtt_mean=141.2ms p95=331.0ms jitter=0.70ms loss=17.8% realloc=1
+11:11:07  START alternating static rep2
+11:12:07  DONE  alternating static rep2 rtt_mean=80.6ms p95=331.0ms jitter=0.51ms loss=25.1% realloc=0
+11:12:07  START alternating adaptive rep2
+11:13:07  DONE  alternating adaptive rep2 rtt_mean=21.3ms p95=195.0ms jitter=0.20ms loss=2.3% realloc=10
+11:13:07  START steady static rep3
+11:13:58  DONE  steady static rep3 rtt_mean=0.0ms p95=0.0ms jitter=0.01ms loss=0.0% realloc=0
+11:13:58  START steady adaptive rep3
+11:14:48  DONE  steady adaptive rep3 rtt_mean=0.0ms p95=0.0ms jitter=0.02ms loss=0.0% realloc=0
+11:14:48  START realtime_burst static rep3
+11:15:42  DONE  realtime_burst static rep3 rtt_mean=113.8ms p95=331.0ms jitter=0.51ms loss=30.0% realloc=0
+11:15:42  START realtime_burst adaptive rep3
+11:16:36  DONE  realtime_burst adaptive rep3 rtt_mean=18.2ms p95=132.5ms jitter=0.33ms loss=1.2% realloc=11
+11:16:36  START all_busy static rep3
+11:17:31  DONE  all_busy static rep3 rtt_mean=134.2ms p95=331.0ms jitter=0.71ms loss=17.8% realloc=0
+11:17:31  START all_busy adaptive rep3
+11:18:26  DONE  all_busy adaptive rep3 rtt_mean=137.6ms p95=331.0ms jitter=0.70ms loss=17.8% realloc=1
+11:18:26  START alternating static rep3
+11:19:26  DONE  alternating static rep3 rtt_mean=75.2ms p95=330.0ms jitter=0.45ms loss=25.1% realloc=0
+11:19:26  START alternating adaptive rep3
+11:20:26  DONE  alternating adaptive rep3 rtt_mean=19.5ms p95=194.8ms jitter=0.19ms loss=2.2% realloc=10
+11:20:28  finished in 1319 s, failures=0, leftovers={}

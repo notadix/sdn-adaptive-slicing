@@ -1,0 +1,2 @@
+t_s,from_slice,to_slice,moved_kbps,reason,alloc_realtime_kbps,alloc_besteffort_kbps,alloc_bulk_kbps
+46.222,realtime,besteffort,1000,besteffort is congested while realtime is underused,2000,4000,4000

@@ -1,0 +1,18 @@
+{
+  "link_capacity_kbps": 10000,
+  "poll_interval_s": 1.0,
+  "smoothing_window": 2,
+  "slices": [
+    {"name": "realtime", "label": "Real-time", "color": "#e5322d", "base_share": 0.30, "priority": true},
+    {"name": "besteffort", "label": "Best-effort", "color": "#0a6cff", "base_share": 0.30, "priority": false},
+    {"name": "bulk", "label": "Bulk", "color": "#e08600", "base_share": 0.40, "priority": false}
+  ],
+  "high_threshold": 0.85,
+  "low_threshold": 0.40,
+  "step_fraction": 0.20,
+  "cooldown_s": 2.0,
+  "priority_floor_fraction": 0.20,
+  "hard_floor_fraction": 0.05,
+  "min_move_kbps": 100,
+  "trunk_txqueuelen": 100
+}

@@ -1,0 +1,144 @@
+{
+  "templates": [
+    {
+      "id": "campus",
+      "title": "Campus: voice, video, web, backup",
+      "description": "Four slices on a 20 Mbps link. Voice is the priority slice; video and backup compete for what is left.",
+      "slicing": {
+        "link_capacity_kbps": 20000,
+        "poll_interval_s": 1.0,
+        "smoothing_window": 2,
+        "slices": [
+          {"name": "voice", "label": "Voice", "color": "#e5322d", "base_share": 0.25, "priority": true},
+          {"name": "video", "label": "Video", "color": "#7b3fe4", "base_share": 0.30, "priority": false},
+          {"name": "web", "label": "Web", "color": "#0a6cff", "base_share": 0.25, "priority": false},
+          {"name": "backup", "label": "Backup", "color": "#e08600", "base_share": 0.20, "priority": false}
+        ],
+        "high_threshold": 0.85,
+        "low_threshold": 0.40,
+        "step_fraction": 0.20,
+        "cooldown_s": 2.0,
+        "priority_floor_fraction": 0.20,
+        "hard_floor_fraction": 0.05,
+        "min_move_kbps": 100,
+        "trunk_txqueuelen": 100
+      },
+      "network": {
+        "hosts": [
+          {"name": "h1", "side": "left", "slice": "voice", "type": "phone", "label": "Reception phone"},
+          {"name": "h3", "side": "left", "slice": "video", "type": "laptop", "label": "Lecture laptop"},
+          {"name": "h5", "side": "left", "slice": "web", "type": "pc", "label": "Library PC"},
+          {"name": "h7", "side": "left", "slice": "backup", "type": "server", "label": "Backup server"},
+          {"name": "h2", "side": "right", "slice": "voice", "type": "server", "label": "Phone system"},
+          {"name": "h4", "side": "right", "slice": "video", "type": "server", "label": "Streaming server"},
+          {"name": "h6", "side": "right", "slice": "web", "type": "server", "label": "Web proxy"},
+          {"name": "h8", "side": "right", "slice": "backup", "type": "server", "label": "Cloud storage"}
+        ]
+      },
+      "scenarios": [
+        {
+          "title": "Lecture hall rush",
+          "description": "Calls continue while a lecture stream bursts and a backup runs.",
+          "duration_s": 40,
+          "probe": {"src": "h1", "dst": "h2"},
+          "flows": [
+            {"id": "calls", "src": "h1", "dst": "h2", "slice": "voice", "protocol": "udp", "rate_mbps": 1.5, "start": 0, "duration": 40},
+            {"id": "lecture", "src": "h3", "dst": "h4", "slice": "video", "protocol": "udp", "rate_mbps": 9, "start": 10, "duration": 20},
+            {"id": "browsing", "src": "h5", "dst": "h6", "slice": "web", "protocol": "tcp", "rate_mbps": 2, "start": 0, "duration": 40,
+             "on_off": {"on_min": 3, "on_max": 6, "off_min": 2, "off_max": 4}},
+            {"id": "backup", "src": "h7", "dst": "h8", "slice": "backup", "protocol": "tcp", "rate_mbps": 3, "start": 0, "duration": 40}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "title": "Small office: calls and data",
+      "description": "Two slices on a 6 Mbps link. Calls are the priority slice and must stay clear while files download.",
+      "slicing": {
+        "link_capacity_kbps": 6000,
+        "poll_interval_s": 1.0,
+        "smoothing_window": 2,
+        "slices": [
+          {"name": "calls", "label": "Calls", "color": "#e5322d", "base_share": 0.40, "priority": true},
+          {"name": "data", "label": "Data", "color": "#0a6cff", "base_share": 0.60, "priority": false}
+        ],
+        "high_threshold": 0.85,
+        "low_threshold": 0.40,
+        "step_fraction": 0.20,
+        "cooldown_s": 2.0,
+        "priority_floor_fraction": 0.20,
+        "hard_floor_fraction": 0.05,
+        "min_move_kbps": 100,
+        "trunk_txqueuelen": 100
+      },
+      "network": {
+        "hosts": [
+          {"name": "h1", "side": "left", "slice": "calls", "type": "phone", "label": "Desk phone"},
+          {"name": "h3", "side": "left", "slice": "data", "type": "laptop", "label": "Accounts laptop"},
+          {"name": "h2", "side": "right", "slice": "calls", "type": "server", "label": "Call server"},
+          {"name": "h4", "side": "right", "slice": "data", "type": "server", "label": "File server"}
+        ]
+      },
+      "scenarios": [
+        {
+          "title": "Call during a download",
+          "description": "A big file download is running when a conference call starts.",
+          "duration_s": 35,
+          "probe": {"src": "h1", "dst": "h2"},
+          "flows": [
+            {"id": "download", "src": "h3", "dst": "h4", "slice": "data", "protocol": "tcp", "rate_mbps": null, "start": 0, "duration": 35},
+            {"id": "call", "src": "h1", "dst": "h2", "slice": "calls", "protocol": "udp", "rate_mbps": 3.5, "start": 8, "duration": 18}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gaming",
+      "title": "Game night: gaming, streaming, downloads",
+      "description": "Three slices on a 50 Mbps link with a camera and a console among the devices.",
+      "slicing": {
+        "link_capacity_kbps": 50000,
+        "poll_interval_s": 1.0,
+        "smoothing_window": 2,
+        "slices": [
+          {"name": "gaming", "label": "Gaming", "color": "#1f9d4a", "base_share": 0.25, "priority": true},
+          {"name": "streaming", "label": "Streaming", "color": "#7b3fe4", "base_share": 0.40, "priority": false},
+          {"name": "downloads", "label": "Downloads", "color": "#e08600", "base_share": 0.35, "priority": false}
+        ],
+        "high_threshold": 0.85,
+        "low_threshold": 0.40,
+        "step_fraction": 0.20,
+        "cooldown_s": 2.0,
+        "priority_floor_fraction": 0.20,
+        "hard_floor_fraction": 0.05,
+        "min_move_kbps": 100,
+        "trunk_txqueuelen": 100
+      },
+      "network": {
+        "hosts": [
+          {"name": "h1", "side": "left", "slice": "gaming", "type": "pc", "label": "Gaming PC"},
+          {"name": "h3", "side": "left", "slice": "streaming", "type": "camera", "label": "Stream camera"},
+          {"name": "h5", "side": "left", "slice": "downloads", "type": "laptop", "label": "Update laptop"},
+          {"name": "h2", "side": "right", "slice": "gaming", "type": "server", "label": "Game server"},
+          {"name": "h4", "side": "right", "slice": "streaming", "type": "server", "label": "Stream host"},
+          {"name": "h6", "side": "right", "slice": "downloads", "type": "server", "label": "Update server"}
+        ]
+      },
+      "scenarios": [
+        {
+          "title": "Game night",
+          "description": "Ranked match while a stream starts and a console update downloads.",
+          "duration_s": 40,
+          "probe": {"src": "h1", "dst": "h2"},
+          "flows": [
+            {"id": "match", "src": "h1", "dst": "h2", "slice": "gaming", "protocol": "udp", "rate_mbps": 8, "start": 0, "duration": 40},
+            {"id": "match_burst", "src": "h1", "dst": "h2", "slice": "gaming", "protocol": "udp", "rate_mbps": 8, "start": 15, "duration": 15},
+            {"id": "stream", "src": "h3", "dst": "h4", "slice": "streaming", "protocol": "udp", "rate_mbps": 15, "start": 5, "duration": 30},
+            {"id": "update", "src": "h5", "dst": "h6", "slice": "downloads", "protocol": "tcp", "rate_mbps": null, "start": 0, "duration": 40}
+          ]
+        }
+      ]
+    }
+  ]
+}

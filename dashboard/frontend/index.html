@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDN Slicing Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="brand">
+    <h1>Adaptive SDN Slicing</h1>
+    <p>Design a network, define traffic, see exactly how slicing works, and compare static and adaptive</p>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-live" aria-selected="true" aria-controls="view-live" data-view="live">Live</button>
+    <button type="button" role="tab" id="tab-slicing" aria-selected="false" aria-controls="view-slicing" data-view="slicing">Slicing</button>
+    <button type="button" role="tab" id="tab-design" aria-selected="false" aria-controls="view-design" data-view="design">Design</button>
+    <button type="button" role="tab" id="tab-guide" aria-selected="false" aria-controls="view-guide" data-view="guide">Guide</button>
+  </nav>
+  <div class="status" aria-live="polite">
+    <span class="pill" id="pill-connection"><i class="dot"></i><span id="connection-text">Connecting</span></span>
+    <span class="pill"><span class="pill-label">Mode</span><strong id="status-mode">&mdash;</strong></span>
+    <span class="pill"><span class="pill-label">Scenario</span><strong id="status-scenario">&mdash;</strong></span>
+    <span class="pill"><span class="pill-label">Link</span><strong id="status-capacity">&mdash;</strong></span>
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch between light and dark appearance">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="banner" id="banner" role="status" hidden></div>
+
+<main id="main">
+<div class="layout" id="view-live" role="tabpanel" aria-labelledby="tab-live">
+  <section class="card controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">Controls</h2>
+    <div class="field">
+      <span class="field-label" id="mode-label">Slicing mode</span>
+      <div class="segmented three" role="radiogroup" aria-labelledby="mode-label" id="mode-switch">
+        <button type="button" role="radio" aria-checked="false" data-mode="static">Static</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="adaptive">Adaptive</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="both">Compare</button>
+      </div>
+      <p class="hint" id="mode-hint"></p>
+    </div>
+    <div class="field">
+      <span class="field-label">Scenario</span>
+      <div class="scenario-list" id="scenario-list"></div>
+    </div>
+    <div class="button-row">
+      <button type="button" class="button secondary" id="button-stop">Stop</button>
+      <button type="button" class="button secondary" id="button-reset">Reset</button>
+    </div>
+    <div class="progress" id="progress" hidden>
+      <div class="progress-bar"><span id="progress-fill"></span></div>
+      <span id="progress-text"></span>
+    </div>
+  </section>
+
+  <section class="card topology" aria-labelledby="topology-title">
+    <h2 id="topology-title">Topology</h2>
+    <svg id="topology" viewBox="0 0 900 470" role="img" aria-label="Network topology with hosts, two OpenFlow switches, the Ryu controller and the bottleneck link"></svg>
+    <ul class="legend" id="topology-legend"></ul>
+  </section>
+
+  <section class="card allocation" aria-labelledby="allocation-title">
+    <h2 id="allocation-title">Bandwidth allocation</h2>
+    <div class="stack" id="stack" role="img" aria-label="Allocated bandwidth per slice">
+      <div class="floor-marker" id="floor-marker"><em id="floor-label">Priority floor</em></div>
+    </div>
+    <div class="slice-rows" id="slice-rows"></div>
+  </section>
+
+  <section class="card qos" aria-labelledby="qos-title">
+    <h2 id="qos-title">Service quality <small id="probe-label"></small></h2>
+    <div class="metrics">
+      <div class="metric"><span class="metric-label">Latency (last)</span><strong id="m-rtt">&mdash;</strong><span class="unit">ms</span></div>
+      <div class="metric"><span class="metric-label">Latency (mean)</span><strong id="m-rtt-mean">&mdash;</strong><span class="unit">ms</span></div>
+      <div class="metric"><span class="metric-label">Latency (p95)</span><strong id="m-rtt-p95">&mdash;</strong><span class="unit">ms</span></div>
+      <div class="metric"><span class="metric-label">UDP jitter</span><strong id="m-jitter">&mdash;</strong><span class="unit">ms</span></div>
+      <div class="metric"><span class="metric-label">UDP loss</span><strong id="m-loss">&mdash;</strong><span class="unit">%</span></div>
+      <div class="metric"><span class="metric-label">Reallocations</span><strong id="m-events">&mdash;</strong><span class="unit"></span></div>
+    </div>
+  </section>
+
+  <section class="card chart-card" aria-labelledby="throughput-title">
+    <h2 id="throughput-title">Throughput per slice <small>solid: measured, dashed: allocated</small></h2>
+    <div class="chart-box"><canvas id="chart-throughput" aria-label="Throughput per slice over time" role="img"></canvas></div>
+  </section>
+
+  <section class="card chart-card" aria-labelledby="latency-title">
+    <h2 id="latency-title">Latency <small id="latency-probe">probe ping</small></h2>
+    <div class="chart-box"><canvas id="chart-latency" aria-label="Round trip latency over time" role="img"></canvas></div>
+  </section>
+
+  <section class="card events" aria-labelledby="events-title">
+    <h2 id="events-title">Reallocation log</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Time</th><th>From</th><th>To</th><th>Amount</th><th>Why</th></tr></thead>
+        <tbody id="events-body"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="events-empty">No reallocation yet.</p>
+  </section>
+
+  <section class="card comparison" aria-labelledby="comparison-title">
+    <div class="card-head">
+      <h2 id="comparison-title">Static vs adaptive latency <small id="comparison-source"></small></h2>
+      <label class="select-label">Scenario
+        <select id="comparison-select"></select>
+      </label>
+    </div>
+    <div class="chart-box short"><canvas id="chart-comparison" aria-label="Latency of static and adaptive slicing overlaid" role="img"></canvas></div>
+    <div class="compare-stats" id="compare-stats"></div>
+    <p class="empty" id="comparison-empty" hidden>No recorded runs for this scenario yet. Use Compare to run both modes.</p>
+  </section>
+</div>
+
+<div class="layout slicing" id="view-slicing" role="tabpanel" aria-labelledby="tab-slicing" hidden>
+  <section class="card s-pipeline" aria-labelledby="s-pipeline-title">
+    <h2 id="s-pipeline-title">How a packet is sliced <small id="pipeline-note">live, from the real switch and queues</small></h2>
+    <svg id="pipeline" viewBox="0 0 900 360" role="img" aria-label="Packets flow from senders through the OpenFlow classifier into one queue per slice and out over the bottleneck link"></svg>
+    <ol class="steps" id="pipeline-steps"></ol>
+  </section>
+
+  <section class="card s-decision" aria-labelledby="s-decision-title">
+    <h2 id="s-decision-title">Why the controller does what it does</h2>
+    <div class="decision-banner" id="decision-banner"></div>
+    <div id="decision-rows"></div>
+    <ul class="rule-list">
+      <li><b>Take back</b>: a slice that needs its own share back takes it from whoever is borrowing it.</li>
+      <li><b>Borrow</b>: a congested slice takes bandwidth from an idle one, priority slice first.</li>
+      <li><b>Priority</b>: the priority slice may also take borrowed bandwidth from a busy slice, never below that slice's own share.</li>
+      <li><b>Floors</b>: nobody goes below their floor, the total always equals the link.</li>
+    </ul>
+  </section>
+
+  <section class="card s-alloc" aria-labelledby="s-alloc-title">
+    <h2 id="s-alloc-title">Allocation over time</h2>
+    <div class="chart-box short"><canvas id="chart-allocation" aria-label="Stacked bandwidth allocation per slice over time" role="img"></canvas></div>
+  </section>
+
+  <section class="card s-rules" aria-labelledby="s-rules-title">
+    <h2 id="s-rules-title">Classifier: OpenFlow rules on switch s1 <small id="rules-note"></small></h2>
+    <div class="table-wrap tall">
+      <table class="plain">
+        <thead><tr><th>Priority</th><th>Matches</th><th>Goes to</th><th>Packets</th><th>Bytes</th></tr></thead>
+        <tbody id="rules-body"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="rules-empty">No rules yet. Start a scenario so the switches connect to the controller.</p>
+  </section>
+
+  <section class="card s-queues" aria-labelledby="s-queues-title">
+    <h2 id="s-queues-title">Queues: Linux HTB classes on the bottleneck port</h2>
+    <div class="table-wrap">
+      <table class="plain">
+        <thead><tr><th>Queue</th><th>Slice</th><th>Rate limit</th><th>Sent</th><th>Waiting</th><th>Dropped</th></tr></thead>
+        <tbody id="queues-body"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="queues-empty">No queues yet.</p>
+  </section>
+
+  <section class="card s-flows" aria-labelledby="s-flows-title">
+    <h2 id="s-flows-title">Flows of the current run and where each one lands</h2>
+    <div class="table-wrap">
+      <table class="plain">
+        <thead><tr><th>Flow</th><th>From &rarr; to</th><th>Protocol and port</th><th>Slice and queue</th><th>Rate</th><th>Window</th><th>State</th></tr></thead>
+        <tbody id="flows-body"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="flows-empty">Run a scenario to see its flows here.</p>
+  </section>
+</div>
+
+<div class="layout design" id="view-design" role="tabpanel" aria-labelledby="tab-design" hidden>
+  <section class="card d-templates" aria-labelledby="d-templates-title">
+    <div class="card-head">
+      <h2 id="d-templates-title">Start from a template <small>each one comes with a ready scenario</small></h2>
+      <div class="button-row inline">
+        <button type="button" class="button secondary" id="export-design">Export design</button>
+        <label class="button secondary file-button" for="import-file">Import design</label>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <div class="template-grid" id="template-list"></div>
+  </section>
+
+  <section class="card d-canvas" aria-labelledby="d-canvas-title">
+    <h2 id="d-canvas-title">Network canvas <small>pick a device, click the canvas to place it, drag to rearrange or move it to the other side</small></h2>
+    <div class="palette" id="palette" role="toolbar" aria-label="Devices"></div>
+    <div class="editor-grid">
+      <svg id="editor" viewBox="0 0 900 470" role="application" aria-label="Network editor"></svg>
+      <aside class="inspector" id="inspector" aria-live="polite"></aside>
+    </div>
+    <ul class="errors" id="network-errors" hidden></ul>
+  </section>
+
+  <section class="card d-slices" aria-labelledby="d-slices-title">
+    <h2 id="d-slices-title">Slices <small id="share-total"></small></h2>
+    <div id="slice-editor"></div>
+    <button type="button" class="button secondary" id="add-slice">Add slice</button>
+    <label class="field-inline">Bottleneck capacity
+      <input type="number" id="capacity-input" min="1" max="1000" step="0.5"> <span>Mbps</span>
+    </label>
+    <div class="button-row apply-row">
+      <button type="button" class="button primary" id="apply-network">Apply network and slices</button>
+      <button type="button" class="button secondary" id="reset-network">Restore defaults</button>
+    </div>
+    <p class="hint">Applying restarts the controller (about 5 seconds) and clears the display. It is disabled while a scenario is running.</p>
+  </section>
+
+  <section class="card d-network" aria-labelledby="d-network-title">
+    <details>
+      <summary id="d-network-title">Device list <small>the same network as a table</small></summary>
+      <div class="table-wrap tall">
+        <table class="edit">
+          <thead><tr><th>PC</th><th>Name</th><th>Type</th><th>Side</th><th>Slice</th><th>IP address</th><th></th></tr></thead>
+          <tbody id="host-rows"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="card d-params" aria-labelledby="d-params-title">
+    <h2 id="d-params-title">Algorithm settings <small>applied live, no restart</small></h2>
+    <div class="param-grid" id="param-grid"></div>
+    <div class="button-row apply-row">
+      <button type="button" class="button primary" id="apply-params">Apply settings</button>
+      <button type="button" class="button secondary" id="revert-params">Revert</button>
+    </div>
+    <ul class="errors" id="param-errors" hidden></ul>
+    <p class="hint" id="param-summary"></p>
+  </section>
+
+  <section class="card d-system" aria-labelledby="d-system-title">
+    <h2 id="d-system-title">Controller</h2>
+    <p id="controller-state" class="hint"></p>
+    <div class="button-row">
+      <button type="button" class="button secondary" id="controller-restart">Restart controller</button>
+    </div>
+  </section>
+
+  <section class="card d-traffic" aria-labelledby="d-traffic-title">
+    <div class="card-head">
+      <h2 id="d-traffic-title">Traffic builder</h2>
+      <label class="select-label">Start from
+        <select id="preset-select"></select>
+      </label>
+    </div>
+    <div class="inline-form wrap">
+      <label>Name
+        <input type="text" id="scenario-title" maxlength="40" placeholder="My scenario">
+      </label>
+      <label>Total length (s)
+        <input type="number" id="scenario-duration" min="5" max="300" value="40">
+      </label>
+      <label>Latency probe
+        <select id="probe-select"></select>
+      </label>
+    </div>
+    <div class="table-wrap tall">
+      <table class="edit flows">
+        <thead>
+          <tr><th>Sender</th><th>Receiver</th><th>Slice</th><th>Protocol</th><th>Rate (Mbps)</th><th>Start (s)</th><th>Length (s)</th><th>On/off</th><th></th></tr>
+        </thead>
+        <tbody id="flow-rows"></tbody>
+      </table>
+    </div>
+    <div class="button-row wrap">
+      <button type="button" class="button secondary" id="add-flow">Add traffic flow</button>
+      <button type="button" class="button" id="run-static">Run static</button>
+      <button type="button" class="button" id="run-adaptive">Run adaptive</button>
+      <button type="button" class="button primary" id="run-both">Compare both modes</button>
+      <button type="button" class="button secondary" id="save-scenario">Save scenario</button>
+    </div>
+    <ul class="errors" id="traffic-errors" hidden></ul>
+    <p class="hint">UDP flows need a rate. TCP flows with no rate send as fast as the slice allows. Saved scenarios appear in the Live view. The latency probe is a ping from the sender, and it travels in the same slice as that sender.</p>
+  </section>
+</div>
+
+<div class="layout guide" id="view-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+  <section class="card g-what" aria-labelledby="g-what-title">
+    <h2 id="g-what-title">What you built</h2>
+    <p class="lead">An SDN network slicing laboratory. Real emulated hosts and switches share one bottleneck link. A real OpenFlow controller sorts every packet into a slice, each slice has its own bandwidth-limited queue, and an algorithm moves bandwidth between slices while traffic is running.</p>
+    <svg id="architecture" viewBox="0 0 900 330" role="img" aria-label="Architecture: hosts and switches in Mininet, Ryu controller, dashboard"></svg>
+    <div class="live-facts" id="live-facts"></div>
+  </section>
+
+  <section class="card g-steps" aria-labelledby="g-steps-title">
+    <h2 id="g-steps-title">How it works, step by step</h2>
+    <ol class="guide-steps">
+      <li><b>Emulation.</b> Mininet creates your PCs, laptops, servers and phones as separate network namespaces, plus two Open vSwitch switches joined by one bottleneck link. Nothing is simulated by a formula: iperf3 and ping send real packets.</li>
+      <li><b>Classification.</b> The Ryu controller installs OpenFlow rules on switch s1. Each rule matches a protocol and port block, or the sending PC, and says <em>set_queue N</em>. The Slicing tab shows these rules and how many packets each one has matched.</li>
+      <li><b>Slicing.</b> The bottleneck port has one Linux HTB queue per slice. Each queue has a hard rate limit, and the limits add up to exactly the link capacity. Whatever a slice does not use is wasted in static mode.</li>
+      <li><b>Measuring.</b> Every second the controller reads queue statistics (throughput, drops) and port statistics (per PC) over OpenFlow.</li>
+      <li><b>Adapting.</b> In adaptive mode a pure function, <code>decide()</code>, compares each slice with the thresholds and moves bandwidth by changing the queue rates with one atomic command. Floors, cooldown and thresholds stop it from starving or flapping. The Slicing tab explains every decision.</li>
+      <li><b>Comparing.</b> The runner plays the same traffic twice, once per mode, and records latency, jitter, loss and throughput so the difference is measured, not assumed.</li>
+    </ol>
+  </section>
+
+  <section class="card g-use" aria-labelledby="g-use-title">
+    <h2 id="g-use-title">What you can do</h2>
+    <ul class="guide-list">
+      <li><b>Live</b>: run a scenario in static, adaptive or both modes and watch the packets, rates and queues.</li>
+      <li><b>Slicing</b>: see the real classifier rules, queues, flows and the reason behind every reallocation.</li>
+      <li><b>Design</b>: add devices on a canvas, define 2 to 5 slices, change the link capacity, tune the algorithm, build traffic, load templates, export and import designs.</li>
+      <li><b>Experiments</b>: the command line runs 24 recorded runs and writes graphs and CSV files.</li>
+    </ul>
+    <h3>Words used here</h3>
+    <dl class="glossary">
+      <dt>Slice</dt><dd>A class of traffic with its own queue and share of the link.</dd>
+      <dt>Priority slice</dt><dd>The slice with a guaranteed floor that is served first.</dd>
+      <dt>Static</dt><dd>Fixed split of the link that never changes.</dd>
+      <dt>Adaptive</dt><dd>The split changes every few seconds according to demand.</dd>
+      <dt>Congested / idle</dt><dd>Using more than the high threshold of its share (or dropping), or less than the low threshold.</dd>
+      <dt>Floor</dt><dd>The least bandwidth a slice may ever be given.</dd>
+      <dt>Cooldown</dt><dd>Minimum time between two reallocations, to avoid flapping.</dd>
+    </dl>
+  </section>
+</div>
+</main>
+
+<div class="toasts" id="toasts" aria-live="assertive" aria-atomic="true"></div>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="devices.js"></script>
+<script src="topology.js"></script>
+<script src="app.js"></script>
+<script src="slicing.js"></script>
+<script src="canvas.js"></script>
+<script src="designer.js"></script>
+</body>
+</html>

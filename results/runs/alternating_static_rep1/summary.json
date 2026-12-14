@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "scenario": "alternating",
+    "title": "Alternating bursts",
+    "mode": "static",
+    "repetition": 1,
+    "seed": 20241013,
+    "duration_s": 50.0,
+    "started_at": 1792321434.845342,
+    "probe": [
+      "h1",
+      "h2"
+    ]
+  },
+  "summary": {
+    "rtt_mean_ms": 78.95572,
+    "rtt_p95_ms": 331.0,
+    "rtt_max_ms": 331.0,
+    "ping_sent": 254,
+    "ping_received": 200,
+    "ping_loss_pct": 21.25984251968504,
+    "jitter_ms": 0.5069314086049032,
+    "udp_packets": 16669,
+    "udp_lost": 4183,
+    "udp_loss_pct": 25.09448677185194,
+    "reallocations": 0,
+    "throughput_mbps_realtime": 2.4277969618354813,
+    "throughput_mbps_besteffort": 0.6467700217311122,
+    "throughput_mbps_bulk": 0.8465764288227094,
+    "link_utilization_pct": 39.21143412389304,
+    "min_priority_alloc_kbps": 3000
+  },
+  "flows": [
+    {
+      "id": "rt_base",
+      "src": "h1",
+      "dst": "h2",
+      "slice": "realtime",
+      "protocol": "udp",
+      "rate_mbps": 2.0,
+      "start": 0,
+      "duration": 50,
+      "port": 10240,
+      "sender": "h1",
+      "receiver": "h2"
+    },
+    {
+      "id": "rt_burst_1",
+      "src": "h1",
+      "dst": "h2",
+      "slice": "realtime",
+      "protocol": "udp",
+      "rate_mbps": 3.0,
+      "start": 5,
+      "duration": 10,
+      "port": 10241,
+      "sender": "h1",
+      "receiver": "h2"
+    },
+    {
+      "id": "be_burst",
+      "src": "h3",
+      "dst": "h4",
+      "slice": "besteffort",
+      "protocol": "tcp",
+      "rate_mbps": null,
+      "start": 15,
+      "duration": 10,
+      "port": 10432,
+      "sender": "h3",
+      "receiver": "h4"
+    },
+    {
+      "id": "bulk_burst",
+      "src": "h5",
+      "dst": "h6",
+      "slice": "bulk",
+      "protocol": "tcp",
+      "rate_mbps": null,
+      "start": 25,
+      "duration": 10,
+      "port": 10560,
+      "sender": "h5",
+      "receiver": "h6"
+    },
+    {
+      "id": "rt_burst_2",
+      "src": "h1",
+      "dst": "h2",
+      "slice": "realtime",
+      "protocol": "udp",
+      "rate_mbps": 3.0,
+      "start": 35,
+      "duration": 10,
+      "port": 10242,
+      "sender": "h1",
+      "receiver": "h2"
+    }
+  ],
+  "parameters": {
+    "capacity_kbps": 10000,
+    "base_kbps": {
+      "realtime": 3000,
+      "besteffort": 3000,
+      "bulk": 4000
+    },
+    "floor_kbps": {
+      "realtime": 2000,
+      "besteffort": 500,
+      "bulk": 500
+    },
+    "high_threshold": 0.85,
+    "low_threshold": 0.4,
+    "step_kbps": 2000,
+    "cooldown_s": 2.0,
+    "poll_interval_s": 1.0,
+    "smoothing_window": 2,
+    "slices": [
+      "realtime",
+      "besteffort",
+      "bulk"
+    ]
+  }
+}

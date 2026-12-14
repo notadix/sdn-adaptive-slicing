@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "scenario": "all_busy",
+    "title": "All slices busy",
+    "mode": "static",
+    "repetition": 1,
+    "seed": 20241013,
+    "duration_s": 45.0,
+    "started_at": 1792321324.6659327,
+    "probe": [
+      "h1",
+      "h2"
+    ]
+  },
+  "summary": {
+    "rtt_mean_ms": 143.27839226519342,
+    "rtt_p95_ms": 331.0,
+    "rtt_max_ms": 331.0,
+    "ping_sent": 230,
+    "ping_received": 181,
+    "ping_loss_pct": 21.304347826086957,
+    "jitter_ms": 0.7362292185037873,
+    "udp_packets": 15626,
+    "udp_lost": 2777,
+    "udp_loss_pct": 17.77166261359273,
+    "reallocations": 0,
+    "throughput_mbps_realtime": 2.766227869472844,
+    "throughput_mbps_besteffort": 2.9840383707230136,
+    "throughput_mbps_bulk": 3.962465616252666,
+    "link_utilization_pct": 95.99801955898471,
+    "min_priority_alloc_kbps": 3000
+  },
+  "flows": [
+    {
+      "id": "be_heavy",
+      "src": "h3",
+      "dst": "h4",
+      "slice": "besteffort",
+      "protocol": "tcp",
+      "rate_mbps": null,
+      "start": 0,
+      "duration": 45,
+      "port": 10432,
+      "sender": "h3",
+      "receiver": "h4"
+    },
+    {
+      "id": "bulk_heavy",
+      "src": "h5",
+      "dst": "h6",
+      "slice": "bulk",
+      "protocol": "tcp",
+      "rate_mbps": null,
+      "start": 0,
+      "duration": 45,
+      "port": 10560,
+      "sender": "h5",
+      "receiver": "h6"
+    },
+    {
+      "id": "rt_base",
+      "src": "h1",
+      "dst": "h2",
+      "slice": "realtime",
+      "protocol": "udp",
+      "rate_mbps": 2.5,
+      "start": 0,
+      "duration": 45,
+      "port": 10240,
+      "sender": "h1",
+      "receiver": "h2"
+    },
+    {
+      "id": "rt_burst",
+      "src": "h1",
+      "dst": "h2",
+      "slice": "realtime",
+      "protocol": "udp",
+      "rate_mbps": 1.5,
+      "start": 10,
+      "duration": 25,
+      "port": 10241,
+      "sender": "h1",
+      "receiver": "h2"
+    }
+  ],
+  "parameters": {
+    "capacity_kbps": 10000,
+    "base_kbps": {
+      "realtime": 3000,
+      "besteffort": 3000,
+      "bulk": 4000
+    },
+    "floor_kbps": {
+      "realtime": 2000,
+      "besteffort": 500,
+      "bulk": 500
+    },
+    "high_threshold": 0.85,
+    "low_threshold": 0.4,
+    "step_kbps": 2000,
+    "cooldown_s": 2.0,
+    "poll_interval_s": 1.0,
+    "smoothing_window": 2,
+    "slices": [
+      "realtime",
+      "besteffort",
+      "bulk"
+    ]
+  }
+}

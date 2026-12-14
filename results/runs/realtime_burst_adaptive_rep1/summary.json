@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "scenario": "realtime_burst",
+    "title": "Real-time burst, bulk idle",
+    "mode": "adaptive",
+    "repetition": 1,
+    "seed": 20241013,
+    "duration_s": 45.0,
+    "started_at": 1792321269.5716352,
+    "probe": [
+      "h1",
+      "h2"
+    ]
+  },
+  "summary": {
+    "rtt_mean_ms": 19.978854625550667,
+    "rtt_p95_ms": 177.59999999999945,
+    "rtt_max_ms": 328.0,
+    "ping_sent": 229,
+    "ping_received": 227,
+    "ping_loss_pct": 0.8733624454148472,
+    "jitter_ms": 0.3425023321860055,
+    "udp_packets": 16878,
+    "udp_lost": 202,
+    "udp_loss_pct": 1.196824268278232,
+    "reallocations": 11,
+    "throughput_mbps_realtime": 3.59616791479504,
+    "throughput_mbps_besteffort": 0.6575987040044665,
+    "throughput_mbps_bulk": 0.0,
+    "link_utilization_pct": 42.53766618799506,
+    "min_priority_alloc_kbps": 3000
+  },
+  "flows": [
+    {
+      "id": "be_light_0",
+      "src": "h3",
+      "dst": "h4",
+      "slice": "besteffort",
+      "protocol": "tcp",
+      "rate_mbps": 1.0,
+      "start": 0.0,
+      "duration": 5.48,
+      "port": 10432,
+      "sender": "h3",
+      "receiver": "h4"
+    },
+    {
+      "id": "rt_base",
+      "src": "h1",
+      "dst": "h2",
+      "slice": "realtime",
+      "protocol": "udp",
+      "rate_mbps": 2.0,
+      "start": 0,
+      "duration": 45,
+      "port": 10240,
+      "sender": "h1",
+      "receiver": "h2"
+    },
+    {
+      "id": "rt_burst_1",
+      "src": "h1",
+      "dst": "h2",
+      "slice": "realtime",
+      "protocol": "udp",
+      "rate_mbps": 3.0,
+      "start": 8,
+      "duration": 12,
+      "port": 10241,
+      "sender": "h1",
+      "receiver": "h2"
+    },
+    {
+      "id": "be_light_1",
+      "src": "h3",
+      "dst": "h4",
+      "slice": "besteffort",
+      "protocol": "tcp",
+      "rate_mbps": 1.0,
+      "start": 9.39,
+      "duration": 4.01,
+      "port": 10433,
+      "sender": "h3",
+      "receiver": "h4"
+    },
+    {
+      "id": "be_light_2",
+      "src": "h3",
+      "dst": "h4",
+      "slice": "besteffort",
+      "protocol": "tcp",
+      "rate_mbps": 1.0,
+      "start": 16.42,
+      "duration": 4.11,
+      "port": 10434,
+      "sender": "h3",
+      "receiver": "h4"
+    },
+    {
+      "id": "be_light_3",
+      "src": "h3",
+      "dst": "h4",
+      "slice": "besteffort",
+      "protocol": "tcp",
+      "rate_mbps": 1.0,
+      "start": 23.92,
+      "duration": 5.62,
+      "port": 10435,
+      "sender": "h3",
+      "receiver": "h4"
+    },
+    {
+      "id": "rt_burst_2",
+      "src": "h1",
+      "dst": "h2",
+      "slice": "realtime",
+      "protocol": "udp",
+      "rate_mbps": 3.0,
+      "start": 28,
+      "duration": 12,
+      "port": 10242,
+      "sender": "h1",
+      "receiver": "h2"
+    },
+    {
+      "id": "be_light_4",
+      "src": "h3",
+      "dst": "h4",
+      "slice": "besteffort",
+      "protocol": "tcp",
+      "rate_mbps": 1.0,
+      "start": 32.3,
+      "duration": 4.16,
+      "port": 10436,
+      "sender": "h3",
+      "receiver": "h4"
+    },
+    {
+      "id": "be_light_5",
+      "src": "h3",
+      "dst": "h4",
+      "slice": "besteffort",
+      "protocol": "tcp",
+      "rate_mbps": 1.0,
+      "start": 40.02,
+      "duration": 4.98,
+      "port": 10437,
+      "sender": "h3",
+      "receiver": "h4"
+    }
+  ],
+  "parameters": {
+    "capacity_kbps": 10000,
+    "base_kbps": {
+      "realtime": 3000,
+      "besteffort": 3000,
+      "bulk": 4000
+    },
+    "floor_kbps": {
+      "realtime": 2000,
+      "besteffort": 500,
+      "bulk": 500
+    },
+    "high_threshold": 0.85,
+    "low_threshold": 0.4,
+    "step_kbps": 2000,
+    "cooldown_s": 2.0,
+    "poll_interval_s": 1.0,
+    "smoothing_window": 2,
+    "slices": [
+      "realtime",
+      "besteffort",
+      "bulk"
+    ]
+  }
+}
